@@ -87,6 +87,9 @@ tr.rate-row td.pos{color:var(--green);}
 .bs-row.total{border-top:1.5px solid var(--border);border-bottom:none;padding-top:7px;margin-top:4px;font-weight:700;font-size:12.5px;}
 .bs-label{color:var(--text);font-weight:500;}
 .pending-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:600;margin-left:6px;}
+.basis{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;}
+.basis-mg{background:#e0f2fe;color:#0369a1;}
+.basis-ds{background:#dcfce7;color:#15803d;}
 .note-box{background:#f5f0ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 14px;font-size:12px;color:#5b21b6;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
 .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;}
 
@@ -189,21 +192,21 @@ tr.rate-row td.pos{color:var(--green);}
 </div>
 <div class="main">
   <div id="tab-overview" class="tab-content active">
-    <div class="section-title">전사 핵심 지표 (실적 vs 계획)</div>
+    <div class="section-title">전사 핵심 지표 (실적 vs 계획)<span class="basis basis-mg">관리손익</span></div>
     <div class="stat-cards" id="kpi-cards"></div>
     <div class="section-title" id="annual-title">연간 사업계획 목표 대비 (12월 계획 포함)</div>
     <div class="card table-wrap" id="annual-wrap"></div>
-    <div class="section-title">사업부별 실적 손익</div>
+    <div class="section-title">사업부별 실적 손익<span class="basis basis-mg">관리손익</span></div>
     <div class="div-grid" id="div-cards"></div>
     <div class="chart-row">
-      <div class="card"><div class="chart-title">📈 월별 매출 추이 — 실적 vs 계획 (억원)</div><canvas id="ch-rev"></canvas></div>
-      <div class="card"><div class="chart-title">📊 월별 영업이익 추이 — 실적 vs 계획 (억원)</div><canvas id="ch-profit"></canvas></div>
+      <div class="card"><div class="chart-title">📈 월별 매출 추이 — 실적 vs 계획 (억원)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-rev"></canvas></div>
+      <div class="card"><div class="chart-title">📊 월별 영업이익 추이 — 실적 vs 계획 (억원)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-profit"></canvas></div>
     </div>
     <div class="chart-row">
-      <div class="card"><div class="chart-title">🏢 사업부별 매출 구성 (실적)</div><canvas id="ch-div-rev"></canvas></div>
-      <div class="card"><div class="chart-title">💹 사업부별 영업이익 실적 vs 계획 (억원)</div><canvas id="ch-div-profit"></canvas></div>
+      <div class="card"><div class="chart-title">🏢 사업부별 매출 구성 (실적)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-div-rev"></canvas></div>
+      <div class="card"><div class="chart-title">💹 사업부별 영업이익 실적 vs 계획 (억원)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-div-profit"></canvas></div>
     </div>
-    <div class="section-title">전사 손익 구조 (단위: 억원)</div>
+    <div class="section-title">전사 손익 구조 (단위: 억원)<span class="basis basis-mg">관리손익</span></div>
     <div class="card table-wrap" id="is-table-wrap"></div>
     <div class="section-title">인력 현황</div>
     <div class="chart-row">
@@ -219,12 +222,14 @@ tr.rate-row td.pos{color:var(--green);}
       <button class="subtab-btn" onclick="showSubtab('cf')">💵 현금흐름</button>
     </div>
     <div id="subtab-is" class="subtab-content active">
+      <div class="note-box" style="background:#f0fdf4;border-color:#bbf7d0;color:#15803d;">📌 이 탭의 손익은 모두 <b>공시손익 기준</b>입니다 (경영 현황·본부 탭은 관리손익 기준).</div>
       <div class="kpi-row" id="ratio-cards"></div>
       <div class="chart-row">
-        <div class="card"><div class="chart-title">📊 이익률 추이 — 실적 vs 계획 (%)</div><canvas id="ch-ratio-trend"></canvas></div>
-        <div class="card"><div class="chart-title">📉 매출 비용 구조 (억원)</div><canvas id="ch-structure"></canvas></div>
+        <div class="card"><div class="chart-title">📊 이익률 추이 — 실적 vs 계획 (%)<span class="basis basis-ds">공시손익</span></div><canvas id="ch-ratio-trend"></canvas></div>
+        <div class="card"><div class="chart-title">📉 매출 비용 구조 (억원)<span class="basis basis-ds">공시손익</span></div><canvas id="ch-structure"></canvas></div>
       </div>
-      <div class="section-title">손익계산서 월별 상세 (단위: 억원)</div>
+      <div class="section-title">손익계산서 월별 상세 (단위: 억원)<span class="basis basis-ds">공시손익</span></div>
+      <div class="note-box">📌 공시손익 기준: 매출원가는 외부 원가만, 판관비는 사업부서·지원부서 인건비를 포함합니다. 계획도 공시 기준 월별 계획입니다.</div>
       <div class="card table-wrap" id="is-monthly-wrap"></div>
     </div>
     <div id="subtab-bs" class="subtab-content">
@@ -292,21 +297,27 @@ tr.rate-row td.pos{color:var(--green);}
 //# sourceMappingURL=chart.umd.min.js.map
 </script>
 <script>
-const ACT={"ZEROIN": {"revenue": [31.12, 30.61, 37.03, 26.95, 25.1, 34.93, 25.83, 25.68, 30.95, 26.08, 23.27, 0.0], "cogs": [21.53, 23.53, 25.93, 16.47, 18.53, 23.28, 14.8, 19.8, 20.82, 16.12, 18.96, 0.0], "gross_profit": [9.59, 7.08, 11.1, 10.48, 6.56, 11.64, 11.03, 5.88, 10.13, 9.96, 4.31, 0.0], "sga": [2.06, 2.19, 2.35, 2.53, 2.5, 2.51, 2.2, 2.46, 2.63, 2.34, 1.68, 0.0], "profit": [5.95, 3.27, 7.17, 6.37, 2.51, 7.57, 7.25, 1.83, 5.88, 6.11, 2.63, 0.0]}, "컨설팅본부": {"revenue": [11.59, 7.61, 11.0, 10.88, 7.21, 11.89, 11.87, 7.52, 11.95, 12.08, 7.32, 0.0], "cogs": [4.51, 4.18, 3.77, 3.82, 4.02, 3.98, 3.93, 4.53, 4.65, 4.34, 4.14, 0.0], "gross_profit": [7.08, 3.43, 7.23, 7.06, 3.19, 7.9, 7.94, 2.99, 7.3, 7.74, 3.18, 0.0], "sga": [0.24, 0.26, 0.25, 0.47, 0.32, 0.28, 0.27, 0.31, 0.26, 0.3, 0.2, 0.0], "profit": [6.84, 3.18, 6.98, 6.6, 2.87, 7.62, 7.66, 2.68, 7.05, 7.43, 2.98, 0.0]}, "데이터사업": {"revenue": [6.19, 6.22, 6.26, 5.97, 5.78, 5.76, 5.78, 5.85, 5.87, 5.87, 5.87, 0.0], "cogs": [3.62, 3.32, 3.45, 3.08, 2.87, 2.88, 2.86, 2.92, 2.93, 3.09, 2.88, 0.0], "gross_profit": [2.57, 2.9, 2.81, 2.9, 2.91, 2.89, 2.92, 2.93, 2.94, 2.78, 2.99, 0.0], "sga": [0.11, 0.11, 0.12, 0.11, 0.09, 0.11, 0.12, 0.13, 0.14, 0.12, 0.06, 0.0], "profit": [2.46, 2.8, 2.69, 2.78, 2.82, 2.78, 2.81, 2.8, 2.81, 2.66, 2.93, 0.0]}, "B2B": {"revenue": [8.63, 12.07, 15.09, 5.46, 7.48, 12.68, 3.58, 7.71, 8.39, 3.49, 5.28, 0.0], "cogs": [8.3, 11.74, 14.3, 5.13, 7.21, 11.92, 3.5, 7.74, 8.43, 3.46, 5.11, 0.0], "gross_profit": [0.33, 0.33, 0.79, 0.33, 0.27, 0.76, 0.09, -0.04, -0.03, 0.03, 0.17, 0.0], "sga": [0.05, 0.02, 0.06, 0.02, 0.05, 0.02, 0.02, 0.11, 0.02, 0.02, 0.02, 0.0], "profit": [0.28, 0.31, 0.73, 0.32, 0.22, 0.74, 0.07, -0.14, -0.05, 0.01, 0.15, 0.0]}, "솔루션본부": {"revenue": [4.63, 4.62, 4.6, 4.55, 4.55, 4.52, 4.51, 4.52, 4.65, 4.55, 4.6, 0.0], "cogs": [3.67, 2.89, 2.98, 3.0, 2.99, 3.04, 3.01, 3.13, 3.26, 3.72, 3.32, 0.0], "gross_profit": [0.96, 1.74, 1.62, 1.56, 1.55, 1.48, 1.5, 1.39, 1.39, 0.83, 1.28, 0.0], "sga": [0.3, 0.3, 0.29, 0.32, 0.32, 0.33, 0.35, 0.37, 0.4, 0.34, 0.09, 0.0], "profit": [0.66, 1.43, 1.33, 1.23, 1.24, 1.15, 1.15, 1.02, 0.99, 0.49, 1.19, 0.0]}, "지원본부": {"revenue": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.2, 0.0], "cogs": [1.43, 1.4, 1.42, 1.45, 1.44, 1.46, 1.51, 1.48, 1.56, 1.5, 3.51, 0.0], "gross_profit": [-1.34, -1.32, -1.34, -1.37, -1.36, -1.38, -1.42, -1.4, -1.47, -1.42, -3.31, 0.0], "sga": [1.36, 1.51, 1.64, 1.61, 1.73, 1.77, 1.43, 1.55, 1.82, 1.55, 1.31, 0.0], "profit": [-4.29, -4.44, -4.55, -4.55, -4.64, -4.71, -4.44, -4.53, -4.92, -4.49, -4.62, 0.0]}};
-const PLAN={"ZEROIN": {"revenue": [29.24, 23.29, 31.54, 30.9, 24.12, 32.82, 29.7, 27.57, 30.6, 31.29, 26.21, 32.51], "cogs": [20.34, 17.72, 22.72, 21.18, 18.49, 24.14, 19.27, 20.42, 20.03, 19.93, 19.56, 0.0], "gross_profit": [8.9, 5.57, 8.83, 9.73, 5.63, 8.68, 10.43, 7.15, 10.57, 11.36, 6.65, 0.0], "sga": [2.07, 2.31, 2.67, 2.42, 2.21, 2.25, 2.16, 2.27, 2.28, 2.45, 2.36, 0.0], "profit": [5.61, 1.97, 4.87, 6.06, 2.18, 5.16, 7.03, 3.6, 7.01, 7.68, 2.99, 5.59]}, "컨설팅본부": {"revenue": [11.08, 6.72, 10.68, 10.95, 6.86, 11.55, 11.55, 7.28, 11.53, 12.51, 7.44, 10.21], "cogs": [4.05, 3.92, 4.48, 4.03, 4.43, 4.8, 4.12, 4.07, 5.23, 4.89, 5.17, 0.0], "gross_profit": [7.03, 2.8, 6.19, 6.92, 2.43, 6.75, 7.43, 3.21, 6.3, 7.62, 2.27, 0.0], "sga": [0.25, 0.33, 0.29, 0.49, 0.29, 0.28, 0.26, 0.29, 0.3, 0.28, 0.36, 0.0], "profit": [6.78, 2.47, 5.9, 6.43, 2.14, 6.47, 7.17, 2.92, 6.0, 7.34, 1.91, 4.47]}, "데이터사업": {"revenue": [6.17, 6.18, 6.1, 6.2, 6.16, 6.4, 6.87, 7.0, 7.0, 7.04, 7.04, 7.04], "cogs": [3.85, 3.62, 3.69, 3.38, 3.19, 3.57, 3.15, 3.16, 3.2, 3.15, 3.19, 0.0], "gross_profit": [2.32, 2.55, 2.41, 2.82, 2.97, 2.83, 3.72, 3.83, 3.8, 3.89, 3.85, 0.0], "sga": [0.13, 0.14, 0.15, 0.14, 0.14, 0.2, 0.14, 0.17, 0.17, 0.14, 0.14, 0.0], "profit": [2.19, 2.41, 2.26, 2.67, 2.84, 2.63, 3.58, 3.66, 3.63, 3.75, 3.71, 3.7]}, "B2B": {"revenue": [7.24, 5.59, 9.6, 8.52, 5.81, 9.5, 5.65, 7.59, 6.3, 5.94, 5.59, 8.69], "cogs": [6.82, 5.26, 9.38, 8.29, 5.72, 9.24, 5.54, 7.31, 6.17, 5.77, 5.46, 0.0], "gross_profit": [0.42, 0.33, 0.21, 0.23, 0.09, 0.26, 0.11, 0.28, 0.14, 0.17, 0.12, 0.0], "sga": [0.02, 0.02, 0.02, 0.02, 0.05, 0.02, 0.02, 0.04, 0.02, 0.02, 0.03, 0.0], "profit": [0.41, 0.31, 0.19, 0.21, 0.04, 0.24, 0.09, 0.24, 0.12, 0.15, 0.09, 0.22]}, "솔루션본부": {"revenue": [4.66, 4.72, 5.08, 5.15, 5.21, 5.28, 5.54, 5.62, 5.69, 5.73, 5.77, 6.19], "cogs": [3.83, 3.15, 3.37, 3.36, 3.35, 4.72, 3.46, 3.49, 3.51, 3.49, 3.54, 0.0], "gross_profit": [0.83, 1.57, 1.72, 1.79, 1.86, 0.57, 2.08, 2.14, 2.17, 2.24, 2.22, 0.0], "sga": [0.33, 0.37, 0.38, 0.38, 0.38, 0.38, 0.38, 0.38, 0.37, 0.37, 0.37, 0.0], "profit": [0.5, 1.2, 1.33, 1.41, 1.48, 0.19, 1.71, 1.76, 1.8, 1.87, 1.85, 1.91]}, "지원본부": {"revenue": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.38, 0.38], "cogs": [1.78, 1.78, 1.79, 2.12, 1.81, 1.82, 3.0, 2.39, 1.92, 2.64, 2.19, 0.0], "gross_profit": [-1.7, -1.69, -1.71, -2.03, -1.73, -1.73, -2.92, -2.31, -1.84, -2.55, -1.81, 0.0], "sga": [1.35, 1.44, 1.83, 1.38, 1.35, 1.37, 1.36, 1.39, 1.41, 1.64, 1.46, 0.0], "profit": [-4.27, -4.42, -4.82, -4.67, -4.32, -4.37, -5.52, -4.97, -4.54, -5.43, -4.58, -4.72]}};
+const ACT={"ZEROIN": {"revenue": [31.12, 30.61, 37.03, 26.95, 25.1, 34.93, 25.83, 25.68, 30.95, 26.08, 23.27, 0.0], "cogs": [21.53, 23.53, 25.93, 16.47, 18.53, 23.28, 14.8, 19.8, 20.82, 16.12, 16.52, 0.0], "gross_profit": [9.59, 7.08, 11.1, 10.48, 6.56, 11.64, 11.03, 5.88, 10.13, 9.96, 6.75, 0.0], "sga": [2.06, 2.19, 2.35, 2.53, 2.5, 2.51, 2.2, 2.46, 2.63, 2.34, 2.6, 0.0], "labor": [1.58, 1.62, 1.57, 1.57, 1.55, 1.56, 1.58, 1.58, 1.63, 1.52, 1.52, 0.0], "dept_labor": [5.91, 6.0, 6.14, 6.15, 6.07, 6.06, 6.1, 6.24, 6.43, 6.27, 6.31, 0.0], "profit": [5.95, 3.27, 7.17, 6.37, 2.51, 7.57, 7.25, 1.83, 5.88, 6.11, 2.63, 0.0]}, "컨설팅본부": {"revenue": [11.59, 7.61, 11.0, 10.88, 7.21, 11.89, 11.87, 7.52, 11.95, 12.08, 7.32, 0.0], "cogs": [4.51, 4.18, 3.77, 3.82, 4.02, 3.98, 3.93, 4.53, 4.65, 4.34, 4.09, 0.0], "gross_profit": [7.08, 3.43, 7.23, 7.06, 3.19, 7.9, 7.94, 2.99, 7.3, 7.74, 3.23, 0.0], "sga": [0.24, 0.26, 0.25, 0.47, 0.32, 0.28, 0.27, 0.31, 0.26, 0.3, 0.25, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [6.84, 3.18, 6.98, 6.6, 2.87, 7.62, 7.66, 2.68, 7.05, 7.43, 2.98, 0.0]}, "데이터사업": {"revenue": [6.19, 6.22, 6.26, 5.97, 5.78, 5.76, 5.78, 5.85, 5.87, 5.87, 5.87, 0.0], "cogs": [3.62, 3.32, 3.45, 3.08, 2.87, 2.88, 2.86, 2.92, 2.93, 3.09, 2.82, 0.0], "gross_profit": [2.57, 2.9, 2.81, 2.9, 2.91, 2.89, 2.92, 2.93, 2.94, 2.78, 3.05, 0.0], "sga": [0.11, 0.11, 0.12, 0.11, 0.09, 0.11, 0.12, 0.13, 0.14, 0.12, 0.11, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [2.46, 2.8, 2.69, 2.78, 2.82, 2.78, 2.81, 2.8, 2.81, 2.66, 2.93, 0.0]}, "B2B": {"revenue": [8.63, 12.07, 15.09, 5.46, 7.48, 12.68, 3.58, 7.71, 8.39, 3.49, 5.28, 0.0], "cogs": [8.3, 11.74, 14.3, 5.13, 7.21, 11.92, 3.5, 7.74, 8.43, 3.46, 5.1, 0.0], "gross_profit": [0.33, 0.33, 0.79, 0.33, 0.27, 0.76, 0.09, -0.04, -0.03, 0.03, 0.18, 0.0], "sga": [0.05, 0.02, 0.06, 0.02, 0.05, 0.02, 0.02, 0.11, 0.02, 0.02, 0.04, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [0.28, 0.31, 0.73, 0.32, 0.22, 0.74, 0.07, -0.14, -0.05, 0.01, 0.15, 0.0]}, "솔루션본부": {"revenue": [4.63, 4.62, 4.6, 4.55, 4.55, 4.52, 4.51, 4.52, 4.65, 4.55, 4.6, 0.0], "cogs": [3.67, 2.89, 2.98, 3.0, 2.99, 3.04, 3.01, 3.13, 3.26, 3.72, 3.04, 0.0], "gross_profit": [0.96, 1.74, 1.62, 1.56, 1.55, 1.48, 1.5, 1.39, 1.39, 0.83, 1.55, 0.0], "sga": [0.3, 0.3, 0.29, 0.32, 0.32, 0.33, 0.35, 0.37, 0.4, 0.34, 0.36, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [0.66, 1.43, 1.33, 1.23, 1.24, 1.15, 1.15, 1.02, 0.99, 0.49, 1.19, 0.0]}, "지원본부": {"revenue": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.2, 0.0], "cogs": [1.43, 1.4, 1.42, 1.45, 1.44, 1.46, 1.51, 1.48, 1.56, 1.5, 1.47, 0.0], "gross_profit": [-1.34, -1.32, -1.34, -1.37, -1.36, -1.38, -1.42, -1.4, -1.47, -1.42, -1.26, 0.0], "sga": [1.36, 1.51, 1.64, 1.61, 1.73, 1.77, 1.43, 1.55, 1.82, 1.55, 1.84, 0.0], "labor": [1.58, 1.62, 1.57, 1.57, 1.55, 1.56, 1.58, 1.58, 1.63, 1.52, 1.52, 0.0], "profit": [-4.29, -4.44, -4.55, -4.55, -4.64, -4.71, -4.44, -4.53, -4.92, -4.49, -4.62, 0.0]}};
+const PLAN={"ZEROIN": {"revenue": [29.24, 23.29, 31.54, 30.9, 24.12, 32.82, 29.7, 27.57, 30.6, 31.29, 26.21, 32.51], "cogs": [20.34, 17.72, 22.72, 21.18, 18.49, 24.14, 19.27, 20.42, 20.03, 19.93, 19.56, 0.0], "gross_profit": [8.9, 5.57, 8.83, 9.73, 5.63, 8.68, 10.43, 7.15, 10.57, 11.36, 6.65, 0.0], "sga": [2.07, 2.31, 2.67, 2.42, 2.21, 2.25, 2.16, 2.27, 2.28, 2.45, 2.36, 0.0], "labor": [1.22, 1.29, 1.28, 1.25, 1.24, 1.27, 1.23, 1.27, 1.28, 1.23, 1.31, 1.25], "profit": [5.61, 1.97, 4.87, 6.06, 2.18, 5.16, 7.03, 3.6, 7.01, 7.68, 2.99, 5.59]}, "컨설팅본부": {"revenue": [11.08, 6.72, 10.68, 10.95, 6.86, 11.55, 11.55, 7.28, 11.53, 12.51, 7.44, 10.21], "cogs": [4.05, 3.92, 4.48, 4.03, 4.43, 4.8, 4.12, 4.07, 5.23, 4.89, 5.17, 0.0], "gross_profit": [7.03, 2.8, 6.19, 6.92, 2.43, 6.75, 7.43, 3.21, 6.3, 7.62, 2.27, 0.0], "sga": [0.25, 0.33, 0.29, 0.49, 0.29, 0.28, 0.26, 0.29, 0.3, 0.28, 0.36, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [6.78, 2.47, 5.9, 6.43, 2.14, 6.47, 7.17, 2.92, 6.0, 7.34, 1.91, 4.47]}, "데이터사업": {"revenue": [6.17, 6.18, 6.1, 6.2, 6.16, 6.4, 6.87, 7.0, 7.0, 7.04, 7.04, 7.04], "cogs": [3.85, 3.62, 3.69, 3.38, 3.19, 3.57, 3.15, 3.16, 3.2, 3.15, 3.19, 0.0], "gross_profit": [2.32, 2.55, 2.41, 2.82, 2.97, 2.83, 3.72, 3.83, 3.8, 3.89, 3.85, 0.0], "sga": [0.13, 0.14, 0.15, 0.14, 0.14, 0.2, 0.14, 0.17, 0.17, 0.14, 0.14, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [2.19, 2.41, 2.26, 2.67, 2.84, 2.63, 3.58, 3.66, 3.63, 3.75, 3.71, 3.7]}, "B2B": {"revenue": [7.24, 5.59, 9.6, 8.52, 5.81, 9.5, 5.65, 7.59, 6.3, 5.94, 5.59, 8.69], "cogs": [6.82, 5.26, 9.38, 8.29, 5.72, 9.24, 5.54, 7.31, 6.17, 5.77, 5.46, 0.0], "gross_profit": [0.42, 0.33, 0.21, 0.23, 0.09, 0.26, 0.11, 0.28, 0.14, 0.17, 0.12, 0.0], "sga": [0.02, 0.02, 0.02, 0.02, 0.05, 0.02, 0.02, 0.04, 0.02, 0.02, 0.03, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [0.41, 0.31, 0.19, 0.21, 0.04, 0.24, 0.09, 0.24, 0.12, 0.15, 0.09, 0.22]}, "솔루션본부": {"revenue": [4.66, 4.72, 5.08, 5.15, 5.21, 5.28, 5.54, 5.62, 5.69, 5.73, 5.77, 6.19], "cogs": [3.83, 3.15, 3.37, 3.36, 3.35, 4.72, 3.46, 3.49, 3.51, 3.49, 3.54, 0.0], "gross_profit": [0.83, 1.57, 1.72, 1.79, 1.86, 0.57, 2.08, 2.14, 2.17, 2.24, 2.22, 0.0], "sga": [0.33, 0.37, 0.38, 0.38, 0.38, 0.38, 0.38, 0.38, 0.37, 0.37, 0.37, 0.0], "labor": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "profit": [0.5, 1.2, 1.33, 1.41, 1.48, 0.19, 1.71, 1.76, 1.8, 1.87, 1.85, 1.91]}, "지원본부": {"revenue": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.38, 0.38], "cogs": [1.78, 1.78, 1.79, 2.12, 1.81, 1.82, 3.0, 2.39, 1.92, 2.64, 2.19, 0.0], "gross_profit": [-1.7, -1.69, -1.71, -2.03, -1.73, -1.73, -2.92, -2.31, -1.84, -2.55, -1.81, 0.0], "sga": [1.35, 1.44, 1.83, 1.38, 1.35, 1.37, 1.36, 1.39, 1.41, 1.64, 1.46, 0.0], "labor": [1.22, 1.29, 1.28, 1.25, 1.24, 1.27, 1.23, 1.27, 1.28, 1.23, 1.31, 1.25], "profit": [-4.27, -4.42, -4.82, -4.67, -4.32, -4.37, -5.52, -4.97, -4.54, -5.43, -4.58, -4.72]}};
 const CF_OP=[6.71, -5.12, -4.8, 19.46, 13.66, 3.12, 9.85, 0.95, -3.91, 13.49, 0.0, 0];
 const CF_INV=[-0.12, -0.06, -0.08, 0.36, -0.04, -0.7, -8.89, -23.12, -0.17, 0.0, 0.0, 0];
 const CF_FIN=[-0.53, -0.53, -0.04, -0.53, -0.53, -0.03, -0.53, -0.53, -0.53, -0.53, 0.0, 0];
 const CF_NET=[6.06, -5.71, -4.92, 20.81, 13.08, 2.39, 0.43, -22.69, -4.61, 11.45, 0.0, 0];
 const CASH=[32.89, 27.17, 22.25, 43.07, 56.15, 58.53, 58.96, 36.27, 31.66, 43.11, 43.11, 0];
-const HC={"컨설팅본부": [51, 51, 51, 50, 53, 52, 51, 54, 54, 52, 51, 0], "데이터사업": [11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 11, 0], "B2B": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0], "솔루션본부": [32, 31, 32, 31, 32, 33, 33, 32, 34, 34, 35, 0], "지원본부": [21, 22, 22, 21, 21, 21, 20, 20, 20, 20, 20, 0], "ZEROIN": [118, 118, 119, 116, 120, 120, 118, 120, 123, 121, 120, 0]};
+const HC={"컨설팅본부": [51, 51, 51, 50, 53, 52, 51, 54, 54, 52, 51, 0], "데이터사업": [11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 11, 0], "B2B": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0], "솔루션본부": [10, 9, 9, 9, 9, 9, 9, 8, 10, 10, 11, 0], "지원본부": [43, 44, 45, 43, 44, 45, 44, 44, 44, 44, 44, 0], "ZEROIN": [118, 118, 119, 116, 120, 120, 118, 120, 123, 121, 120, 0]};
 const MONTHS=["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
 const DIV_LIST=["컨설팅본부","데이터사업","B2B","솔루션본부"];
 const HC_SPLIT={"솔루션본부": [10, 9, 9, 9, 9, 9, 9, 8, 10, 10, 11, 0], "AX실": [22, 22, 23, 22, 23, 24, 24, 24, 24, 24, 24, 0], "경영지원본부": [21, 22, 22, 21, 21, 21, 20, 20, 20, 20, 20, 0]};
+// 공시손익 기준 (회사 전체 시트: 매출원가=원가만, 판관비=사업부서·지원부서 인건비 포함)
+const DISC={"revenue": [31.12, 30.61, 37.03, 26.95, 25.1, 34.93, 25.83, 25.68, 30.95, 26.08, 23.27, 0.0], "cogs": [15.61, 17.53, 19.79, 10.32, 12.47, 17.22, 8.7, 13.56, 14.39, 9.84, 10.22, 0.0], "gross_profit": [15.51, 13.08, 17.24, 16.63, 12.63, 17.7, 17.13, 12.12, 16.56, 16.23, 13.05, 0.0], "sga": [9.56, 9.81, 10.07, 10.26, 10.12, 10.13, 9.88, 10.28, 10.69, 10.13, 10.43, 0.0], "profit": [5.95, 3.27, 7.17, 6.37, 2.51, 7.57, 7.25, 1.83, 5.88, 6.11, 2.63, 0.0], "nonop_in": [0.04, 0.05, 0.18, 1.7, 0.08, 0.11, 0.14, 0.09, 0.18, 0.09, 0.07, 0.0], "nonop_out": [0.56, 0.51, 0.56, 0.59, 0.56, 0.58, 0.57, 0.57, 0.55, 0.57, 0.55, 0.0], "net": [5.43, 2.81, 6.79, 7.49, 2.04, 7.1, 6.82, 1.35, 5.5, 5.63, 2.14, 0.0]};
+const DISC_PLAN={"revenue": [29.24, 23.29, 31.54, 30.9, 24.12, 32.82, 29.7, 27.57, 30.6, 31.29, 26.21, 32.51], "cogs": [13.97, 11.39, 16.04, 14.57, 11.88, 17.5, 12.7, 13.83, 13.11, 13.21, 12.54, 16.03], "gross_profit": [15.27, 11.9, 15.51, 16.33, 12.24, 15.32, 16.99, 13.74, 17.49, 18.09, 13.67, 16.48], "sga": [9.67, 9.93, 10.63, 10.28, 10.06, 10.16, 9.96, 10.13, 10.48, 10.41, 10.68, 10.89], "profit": [5.61, 1.97, 4.87, 6.06, 2.18, 5.16, 7.03, 3.6, 7.01, 7.68, 2.99, 5.59], "nonop_in": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04], "nonop_out": [0.54, 0.49, 0.54, 0.5, 0.52, 0.52, 0.52, 0.51, 0.55, 0.51, 0.49, 0.53], "net": [5.1, 1.51, 4.37, 5.58, 1.7, 4.67, 6.56, 3.13, 6.51, 7.21, 2.54, 5.11]};
 const DIV_COLORS={"컨설팅본부":"#2563eb","데이터사업":"#16a34a","B2B":"#0891b2","솔루션본부":"#d97706","지원본부":"#64748b","AX실":"#9333ea","경영지원본부":"#64748b"};
 const ST={mode:'MTD',month:10};
 const MAX_MONTH=10; // 11월=index10
 
+const COST_RE=/매출원가|판관비|판매비|인건비|영업외비용/;
+const rateOk=(r,nm)=>COST_RE.test(nm)?r<=100:r>=100;
+const rateLbl=nm=>COST_RE.test(nm)?'└ 집행률 (낮을수록 좋음)':'└ 달성률';
 function f억(v){ return (v).toFixed(2)+'억'; }  // 이미 억원 단위
 function pct(a,b){ return b===0?0:+(a/b*100).toFixed(1); }
 function achRate(act,plan){ return plan===0?0:+(act/plan*100).toFixed(1); }
@@ -418,7 +429,7 @@ function renderOverview(){
     const rows=keys.map(d=>{
       const pr=sum(PLAN[d].revenue,12),ar=sum(ACT[d].revenue,n),po=sum(PLAN[d].profit,12),ao=sum(ACT[d].profit,n);
       return `<tr><td style="text-align:left;font-weight:700">${d==='ZEROIN'?'전사':d}</td>${cell(pr,ar)}${cell(po,ao)}</tr>`;}).join('');
-    document.getElementById('annual-title').textContent=`연간 사업계획 목표(12월 포함) 대비 — 1월~${MONTHS[ST.month]} 누계 기준`;
+    document.getElementById('annual-title').innerHTML=`연간 사업계획 목표(12월 포함) 대비 — 1월~${MONTHS[ST.month]} 누계 기준${'<span class="basis basis-mg">관리손익</span>'}`;
     document.getElementById('annual-wrap').innerHTML=`<table><thead><tr><th rowspan="2">구분</th><th colspan="4">매출 (억원)</th><th colspan="4">영업이익 (억원)</th></tr><tr><th>연간목표</th><th>누계실적</th><th>목표 대비</th><th>달성률</th><th>연간목표</th><th>누계실적</th><th>목표 대비</th><th>달성률</th></tr></thead><tbody>${rows}</tbody></table>`;
   })();
 
@@ -458,14 +469,18 @@ function renderOverview(){
   const isRows=[
     {nm:'매출',aA:a.revenue,pA:p.revenue,hl:false},
     {nm:'매출원가',aA:a.cogs,pA:p.cogs,hl:false},
+    {nm:'   └ 원가',aA:a.cogs.map((v,i)=>+(v-a.dept_labor[i]).toFixed(2)),det:true},
+    {nm:'   └ 사업부서인건비',aA:a.dept_labor,det:true},
     {nm:'매출총이익',aA:a.gross_profit,pA:p.gross_profit,hl:true},
     {nm:'판관비',aA:a.sga,pA:p.sga,hl:false},
+    {nm:'인건비(지원부서)',aA:a.labor,pA:p.labor,hl:false},
     {nm:'영업이익',aA:a.profit,pA:p.profit,hl:true},
   ];
   let th='<tr><th style="text-align:left;">항목</th><th>구분</th>'+cols.map(i=>`<th>${MONTHS[i]}</th>`).join('')+'<th>합계</th></tr>';
   let td=isRows.map(row=>{
     const aArr=row.aA,pArr=row.pA;
     const aTot=cols.reduce((s,i)=>s+aArr[i],0);
+    if(row.det)return `<tr><td class="label" style="color:var(--sub);padding-left:14px;font-size:12px;">${row.nm.trim()}</td><td style="text-align:center;color:var(--sub);font-size:11px;">실적</td>`+cols.map(i=>`<td style="color:var(--sub);">${f억(aArr[i])}</td>`).join('')+`<td style="color:var(--sub);">${f억(aTot)}</td></tr>`;
     const pTot=cols.reduce((s,i)=>s+pArr[i],0);
     const cls=row.hl?'hl-row':'';
     const rA=`<tr class="${cls}"><td class="label">${row.nm}</td><td style="text-align:center;color:var(--sub);font-size:11px;">실적</td>`
@@ -474,9 +489,9 @@ function renderOverview(){
     const rP=`<tr class="plan-row"><td class="label" style="color:var(--sub);padding-left:12px;">└ 계획</td><td style="text-align:center;color:var(--sub);font-size:11px;">계획</td>`
       +cols.map(i=>`<td>${f억(pArr[i])}</td>`).join('')
       +`<td>${f억(pTot)}</td></tr>`;
-    const rR=`<tr class="rate-row"><td class="label" style="color:var(--sub);padding-left:12px;">└ 달성률</td><td style="text-align:center;color:var(--sub);font-size:11px;">달성</td>`
-      +cols.map(i=>{const r=achRate(aArr[i],pArr[i]);return `<td class="${r>=100?'pos':'neg'}">${r}%</td>`;}).join('')
-      +`<td class="${achRate(aTot,pTot)>=100?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`;
+    const rR=`<tr class="rate-row"><td class="label" style="color:var(--sub);padding-left:12px;">${rateLbl(row.nm)}</td><td style="text-align:center;color:var(--sub);font-size:11px;">달성</td>`
+      +cols.map(i=>{const r=achRate(aArr[i],pArr[i]);return `<td class="${rateOk(r,row.nm)?'pos':'neg'}">${r}%</td>`;}).join('')
+      +`<td class="${rateOk(achRate(aTot,pTot),row.nm)?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`;
     return rA+rP+rR;
   }).join('');
   document.getElementById('is-table-wrap').innerHTML=`<div class="table-wrap"><table><thead>${th}</thead><tbody>${td}</tbody></table></div>`;
@@ -494,7 +509,7 @@ function renderOverview(){
 }
 
 function renderFS(){
-  const a=ACT.ZEROIN,p=PLAN.ZEROIN;
+  const a=DISC,p=DISC_PLAN; // 재무제표 탭은 공시손익 기준
   const aRev=val(a.revenue),pRev=val(p.revenue),aGP=val(a.gross_profit),pGP=val(p.gross_profit);
   const aOp=val(a.profit),pOp=val(p.profit),aCogs=val(a.cogs);
   document.getElementById('ratio-cards').innerHTML=`
@@ -537,38 +552,43 @@ function renderFS(){
   ]);
 
   const cols=ST.mode==='MTD'?[ST.month]:Array.from({length:ST.month+1},(_,i)=>i);
+  const dsc=DISC,dpl=DISC_PLAN;
   const IS=[
-    {nm:'I. 매출액',aA:a.revenue,pA:p.revenue,type:'total'},
-    {nm:'II. 매출원가',aA:a.cogs,pA:p.cogs,type:'sub'},
-    {nm:'III. 매출총이익',aA:a.gross_profit,pA:p.gross_profit,type:'hl'},
-    {nm:'   매출총이익률',type:'rate',rA:a.gross_profit,rB:a.revenue,rPA:p.gross_profit,rPB:p.revenue},
-    {nm:'IV. 판매비와관리비',aA:a.sga,pA:p.sga,type:'sub'},
-    {nm:'V. 영업이익',aA:a.profit,pA:p.profit,type:'hl'},
-    {nm:'   영업이익률',type:'rate',rA:a.profit,rB:a.revenue,rPA:p.profit,rPB:p.revenue},
+    {nm:'I. 매출액',aA:dsc.revenue,pA:dpl.revenue,type:'total'},
+    {nm:'II. 매출원가',aA:dsc.cogs,pA:dpl.cogs,type:'sub'},
+    {nm:'III. 매출총이익',aA:dsc.gross_profit,pA:dpl.gross_profit,type:'hl'},
+    {nm:'   매출총이익률',type:'rate',rA:dsc.gross_profit,rB:dsc.revenue,rPA:dpl.gross_profit,rPB:dpl.revenue},
+    {nm:'IV. 판매비와관리비',aA:dsc.sga,pA:dpl.sga,type:'sub'},
+    {nm:'V. 영업이익',aA:dsc.profit,pA:dpl.profit,type:'hl'},
+    {nm:'   영업이익률',type:'rate',rA:dsc.profit,rB:dsc.revenue,rPA:dpl.profit,rPB:dpl.revenue},
+    {nm:'VI. 영업외수익',aA:dsc.nonop_in,pA:dpl.nonop_in,type:'sub'},
+    {nm:'VII. 영업외비용',aA:dsc.nonop_out,pA:dpl.nonop_out,type:'sub'},
+    {nm:'VIII. 당기순이익',aA:dsc.net,pA:dpl.net,type:'hl'},
   ];
   let isTh='<tr><th style="text-align:left;min-width:160px;">계정과목</th><th>구분</th>'+cols.map(i=>`<th>${MONTHS[i]}</th>`).join('')+'<th>합계/평균</th></tr>';
   let isTd=IS.map(row=>{
     if(row.type==='rate'){
       const aRow=cols.map(i=>pct(row.rA[i],row.rB[i]));
-      const pRow=cols.map(i=>pct(row.rPA[i],row.rPB[i]));
+      const pRow=row.noPlan?[]:cols.map(i=>pct(row.rPA[i],row.rPB[i]));
       const aTot=pct(cols.reduce((s,i)=>s+row.rA[i],0),cols.reduce((s,i)=>s+row.rB[i],0));
-      const pTot=pct(cols.reduce((s,i)=>s+row.rPA[i],0),cols.reduce((s,i)=>s+row.rPB[i],0));
+      const pTot=row.noPlan?0:pct(cols.reduce((s,i)=>s+row.rPA[i],0),cols.reduce((s,i)=>s+row.rPB[i],0));
       return `<tr class="rate-row"><td class="label" style="color:var(--sub);">${row.nm}</td><td style="color:var(--sub);text-align:center;font-size:10px;">실적</td>`
         +aRow.map(v=>`<td style="color:var(--sub);">${v}%</td>`).join('')+`<td style="color:var(--sub);">${aTot}%</td></tr>`
-        +`<tr class="plan-row"><td class="label" style="padding-left:14px;color:var(--sub);">└ 계획</td><td style="color:var(--sub);text-align:center;font-size:10px;">계획</td>`
-        +pRow.map(v=>`<td>${v}%</td>`).join('')+`<td>${pTot}%</td></tr>`;
+        +(row.noPlan?'':`<tr class="plan-row"><td class="label" style="padding-left:14px;color:var(--sub);">└ 계획</td><td style="color:var(--sub);text-align:center;font-size:10px;">계획</td>`
+        +pRow.map(v=>`<td>${v}%</td>`).join('')+`<td>${pTot}%</td></tr>`);
     }
     const aTot=cols.reduce((s,i)=>s+row.aA[i],0);
-    const pTot=cols.reduce((s,i)=>s+row.pA[i],0);
+    if(row.det)return `<tr><td class="label" style="color:var(--sub);padding-left:14px;font-size:12px;">${row.nm.trim()}</td><td style="text-align:center;color:var(--sub);font-size:11px;">실적</td>`+cols.map(i=>`<td style="color:var(--sub);">${f억(row.aA[i])}</td>`).join('')+`<td style="color:var(--sub);">${f억(aTot)}</td></tr>`;
+    const pTot=row.noPlan?0:cols.reduce((s,i)=>s+row.pA[i],0);
     const cls=row.type==='hl'?'hl-row':row.type==='total'?'total-row':'';
     return `<tr class="${cls}"><td class="label">${row.nm}</td><td style="text-align:center;color:var(--sub);font-size:11px;">실적</td>`
       +cols.map(i=>`<td style="${row.aA[i]<0?'color:#dc2626;':''}">${f억(row.aA[i])}</td>`).join('')
       +`<td style="font-weight:700;${aTot<0?'color:#dc2626;':''}">${f억(aTot)}</td></tr>`
-      +`<tr class="plan-row"><td class="label" style="padding-left:14px;color:var(--sub);">└ 계획</td><td style="text-align:center;color:var(--sub);font-size:10px;">계획</td>`
-      +cols.map(i=>`<td>${f억(row.pA[i])}</td>`).join('')+`<td>${f억(pTot)}</td></tr>`
-      +`<tr class="rate-row"><td class="label" style="padding-left:14px;color:var(--sub);">└ 달성률</td><td style="text-align:center;color:var(--sub);font-size:10px;">달성</td>`
-      +cols.map(i=>{const r=achRate(row.aA[i],row.pA[i]);return `<td class="${r>=100?'pos':'neg'}">${r}%</td>`;}).join('')
-      +`<td class="${achRate(aTot,pTot)>=100?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`;
+      +(row.noPlan?'':`<tr class="plan-row"><td class="label" style="padding-left:14px;color:var(--sub);">└ 계획</td><td style="text-align:center;color:var(--sub);font-size:10px;">계획</td>`
+      +cols.map(i=>`<td>${f억(row.pA[i])}</td>`).join('')+`<td>${f억(pTot)}</td></tr>`)
+      +(row.noPlan?'':`<tr class="rate-row"><td class="label" style="padding-left:14px;color:var(--sub);">${rateLbl(row.nm)}</td><td style="text-align:center;color:var(--sub);font-size:10px;">달성</td>`
+      +cols.map(i=>{const r=achRate(row.aA[i],row.pA[i]);return `<td class="${rateOk(r,row.nm)?'pos':'neg'}">${r}%</td>`;}).join('')
+      +`<td class="${rateOk(achRate(aTot,pTot),row.nm)?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`);
   }).join('');
   document.getElementById('is-monthly-wrap').innerHTML=`<div class="table-wrap"><table><thead>${isTh}</thead><tbody>${isTd}</tbody></table></div>`;
 }
@@ -687,10 +707,10 @@ function renderDivTab(tabId,divKey,color){
       </div>
     </div>
     <div class="chart-row">
-      <div class="card"><div class="chart-title">📈 매출 / 영업이익 추이 (실적 vs 계획, 억원)</div><canvas id="ch-${tabId}-trend"></canvas></div>
-      <div class="card"><div class="chart-title">📊 비용 구조 (억원)</div><canvas id="ch-${tabId}-cost"></canvas></div>
+      <div class="card"><div class="chart-title">📈 매출 / 영업이익 추이 (실적 vs 계획, 억원)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-${tabId}-trend"></canvas></div>
+      <div class="card"><div class="chart-title">📊 비용 구조 (억원)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-${tabId}-cost"></canvas></div>
     </div>
-    <div class="section-title">월별 손익 실적 vs 계획 (단위: 억원)</div>
+    <div class="section-title">월별 손익 실적 vs 계획 (단위: 억원)<span class="basis basis-mg">관리손익</span></div>
     <div class="card table-wrap" id="${tabId}-table"></div>
   `;
   mkChart('ch-'+tabId+'-trend','line',lbl,[
@@ -702,9 +722,10 @@ function renderDivTab(tabId,divKey,color){
   mkChart('ch-'+tabId+'-cost','bar',lbl,[
     {label:'매출원가',data:chartArr(aa.cogs),backgroundColor:'rgba(220,38,38,.5)',stack:'s'},
     {label:'판관비',data:chartArr(aa.sga),backgroundColor:'rgba(217,119,6,.5)',stack:'s'},
+    {label:'인건비',data:chartArr(aa.labor),backgroundColor:'rgba(8,145,178,.5)',stack:'s'},
     {label:'영업이익',data:chartArr(aa.profit).map(v=>Math.max(0,v)),backgroundColor:color+'99',stack:'s'},
   ]);
-  const isRows=[['매출',aa.revenue,pp.revenue],['매출원가',aa.cogs,pp.cogs],['매출총이익',aa.gross_profit,pp.gross_profit],['판관비',aa.sga,pp.sga],['영업이익',aa.profit,pp.profit]];
+  const isRows=[['매출',aa.revenue,pp.revenue],['매출원가',aa.cogs,pp.cogs],['매출총이익',aa.gross_profit,pp.gross_profit],['판관비',aa.sga,pp.sga],...(aa.labor.some(v=>v)?[['인건비',aa.labor,pp.labor]]:[]),['영업이익',aa.profit,pp.profit]];
   let th='<tr><th>항목</th><th>구분</th>'+cols.map(i=>`<th>${MONTHS[i]}</th>`).join('')+'<th>합계</th></tr>';
   let td=isRows.map(([nm,aArr,pArr])=>{
     const hl=nm==='영업이익'||nm==='매출총이익';
@@ -714,9 +735,9 @@ function renderDivTab(tabId,divKey,color){
       +`<td style="font-weight:700;${aTot<0?'color:#dc2626;':''}">${f억(aTot)}</td></tr>`
       +`<tr class="plan-row"><td class="label" style="padding-left:12px;color:var(--sub);">└ 계획</td><td style="text-align:center;color:var(--sub);font-size:11px;">계획</td>`
       +cols.map(i=>`<td>${f억(pArr[i])}</td>`).join('')+`<td>${f억(pTot)}</td></tr>`
-      +`<tr class="rate-row"><td class="label" style="padding-left:12px;color:var(--sub);">└ 달성률</td><td style="text-align:center;color:var(--sub);font-size:11px;">달성</td>`
-      +cols.map(i=>{const r=achRate(aArr[i],pArr[i]);return `<td class="${r>=100?'pos':'neg'}">${r}%</td>`;}).join('')
-      +`<td class="${achRate(aTot,pTot)>=100?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`;
+      +`<tr class="rate-row"><td class="label" style="padding-left:12px;color:var(--sub);">${rateLbl(nm)}</td><td style="text-align:center;color:var(--sub);font-size:11px;">달성</td>`
+      +cols.map(i=>{const r=achRate(aArr[i],pArr[i]);return `<td class="${rateOk(r,nm)?'pos':'neg'}">${r}%</td>`;}).join('')
+      +`<td class="${rateOk(achRate(aTot,pTot),nm)?'pos':'neg'}">${achRate(aTot,pTot)}%</td></tr>`;
   }).join('');
   document.getElementById(tabId+'-table').innerHTML=`<div class="table-wrap"><table><thead>${th}</thead><tbody>${td}</tbody></table></div>`;
 }
@@ -773,10 +794,10 @@ function renderSupport(){
       </div>
     </div>
     <div class="chart-row">
-      <div class="card"><div class="chart-title">📊 월별 비용 추이 — 실적 vs 계획 (억원, 절댓값)</div><canvas id="ch-support-trend"></canvas></div>
+      <div class="card"><div class="chart-title">📊 월별 비용 추이 — 실적 vs 계획 (억원, 절댓값)<span class="basis basis-mg">관리손익</span></div><canvas id="ch-support-trend"></canvas></div>
       <div class="card"><div class="chart-title">👥 월별 인원 (명)</div><canvas id="ch-support-hc"></canvas></div>
     </div>
-    <div class="section-title">월별 비용 실적 vs 계획 (단위: 억원)</div>
+    <div class="section-title">월별 비용 실적 vs 계획 (단위: 억원)<span class="basis basis-mg">관리손익</span></div>
     <div class="card table-wrap" id="support-table"></div>
   `;
   mkChart('ch-support-trend','line',lbl,[
@@ -786,7 +807,7 @@ function renderSupport(){
   mkChart('ch-support-hc','line',lbl,[
     {label:'전체',data:lbl.map((_,i)=>hcArr[i]),borderColor:'#64748b',fill:false,tension:.2,pointRadius:3},
   ],{plugins:{tooltip:{callbacks:{label:(c)=>c.dataset.label+': '+c.raw+'명'}}},scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10},callback:(v)=>v+'명'}}}});
-  const rows=[['내부수익',aa.revenue,pp.revenue],['매출원가',aa.cogs,pp.cogs],['판관비',aa.sga,pp.sga],['관리손익',aa.profit,pp.profit]];
+  const rows=[['내부수익',aa.revenue,pp.revenue],['매출원가',aa.cogs,pp.cogs],['판관비',aa.sga,pp.sga],['인건비',aa.labor,pp.labor],['관리손익',aa.profit,pp.profit]];
   let th='<tr><th>항목</th><th>구분</th>'+cols.map(i=>`<th>${MONTHS[i]}</th>`).join('')+'<th>합계</th></tr>';
   let td=rows.map(([nm,aArr,pArr])=>{
     const aTot=cols.reduce((s,i)=>s+aArr[i],0),pTot=cols.reduce((s,i)=>s+pArr[i],0);
